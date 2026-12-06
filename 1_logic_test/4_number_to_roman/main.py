@@ -19,5 +19,40 @@ output = number can not less than 0
 
 class Solution:
 
+    ROMAN_MAP = {
+            1000: "M",
+            900: "CM",
+            500: "D",
+            400: "CD",
+            100: "C",
+            90: "XC",
+            50: "L",
+            40: "XL",
+            10: "X",
+            9: "IX",
+            5: "V",
+            4: "IV",
+            1: "I"
+        }
+
     def number_to_roman(self, number: int) -> str:
-        pass
+
+        if number <= 0:
+            return "number can not less than 0"
+
+        result = ""
+
+        for value, symbol in self.ROMAN_MAP.items():
+            count = number // value
+
+            for item in range(count):
+                result += symbol
+            number %= value
+
+            if number == 0:
+                break
+
+
+        return result
+
+print(Solution().number_to_roman(100))
